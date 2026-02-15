@@ -1,138 +1,3 @@
-// 'use client'
-
-// import { useEffect, useState } from 'react'
-// import Link from 'next/link'
-// import { GetTestQuestion } from '@/api/api'
-
-// interface Question {
-//   _id: string
-//   name: string
-//   questionLink: string
-//   spreadsheetUrl: string 
-//   createdAt: string
-// }
-
-// export default function QuestionsDetail() {
-//   const [questions, setQuestions] = useState<Question[]>([])
-//   const [loading, setLoading] = useState(true)
-
-//   useEffect(() => {
-//     GetTestQuestion({page: "1" , limit: "20"})
-//       .then((res) => {
-//         console.log("datata", res.data)
-//         // setQuestions(data:)
-//         setLoading(false)
-//       })
-//       .catch(() => setLoading(false))
-//   }, [])
-
-//   if (loading) {
-//     return <p className="p-6 text-center">Loading questions...</p>
-//   }
-
-//   return (
-//     <div className="p-4 md:p-6 max-w-6xl mx-auto">
-//       <h1 className="text-2xl font-bold mb-6 text-gray-800 text-center md:text-left">
-//         Available Questions
-//       </h1>
-
-//       {/* DESKTOP TABLE */}
-//       <div className="hidden md:block overflow-x-auto bg-white rounded-xl shadow">
-//         <table className="min-w-full border-collapse">
-//           <thead className="bg-indigo-600 text-white">
-//             <tr>
-//               <th className="px-4 py-3 text-left">S/N</th>
-//               <th className="px-4 py-3 text-left">Name</th>
-//               <th className="px-4 py-3 text-left">Question</th>
-//               <th className="px-4 py-3 text-left">Spreadsheet</th>
-//               <th className="px-4 py-3 text-left">Date</th>
-//             </tr>
-//           </thead>
-
-//           <tbody>
-//             {questions.map((q, index) => (
-//               <tr key={q._id} className="border-t hover:bg-gray-50">
-//                 <td className="px-4 py-3">{index + 1}</td>
-//                 <td className="px-4 py-3 font-medium">{q.name}</td>
-//                 <td className="px-4 py-3">
-//                   <Link
-//                     href={q.questionLink}
-//                     target="_blank"
-//                     className="text-indigo-600 hover:underline"
-//                   >
-//                     View
-//                   </Link>
-//                 </td>
-//                 <td className="px-4 py-3">
-//                   <Link
-//                     href={q.spreadsheetUrl}
-//                     target="_blank"
-//                     className="text-green-600 hover:underline"
-//                   >
-//                     Sheet
-//                   </Link>
-//                 </td>
-//                 <td className="px-4 py-3 text-sm text-gray-500">
-//                   {new Date(q.createdAt).toLocaleDateString()}
-//                 </td>
-//               </tr>
-//             ))}
-//           </tbody>
-//         </table>
-//       </div>
-
-//       {/* MOBILE CARDS */}
-//       <div className="md:hidden space-y-4">
-//         {questions.map((q, index) => (
-//           <div
-//             key={q._id}
-//             className="bg-white rounded-xl shadow p-4 space-y-2"
-//           >
-//             <p className="text-sm text-gray-500">#{index + 1}</p>
-
-//             <h2 className="text-lg font-semibold text-gray-800">
-//               {q.name}
-//             </h2>
-
-//             <div className="flex gap-4">
-//               <Link
-//                 href={q.questionLink}
-//                 target="_blank"
-//                 className="text-indigo-600 font-medium"
-//               >
-//                 View Question
-//               </Link>
-
-//               <Link
-//                 href={q.spreadsheetUrl}
-//                 target="_blank"
-//                 className="text-green-600 font-medium"
-//               >
-//                 Spreadsheet
-//               </Link>
-//             </div>
-
-//             <p className="text-xs text-gray-500">
-//               {new Date(q.createdAt).toLocaleDateString()}
-//             </p>
-//           </div>
-//         ))}
-//       </div>
-
-//       {/* ADD QUESTION BUTTON */}
-//       <div className="mt-10 flex justify-center md:justify-end">
-//         <Link
-//           href="/question"
-//           className="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold shadow hover:bg-indigo-700 transition"
-//         >
-//           + Add New Question
-//         </Link>
-//       </div>
-//     </div>
-//   )
-// }
-
-
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -155,7 +20,7 @@ export default function QuestionsDetail() {
   const [totalPages, setTotalPages] = useState(1)
   const [search, setSearch] = useState('')
 
-  const limit = 1
+  const limit = 10
 
   const fetchQuestions = async () => {
     setLoading(true)
@@ -212,6 +77,7 @@ export default function QuestionsDetail() {
               <th className="px-4 py-3">Question</th>
               <th className="px-4 py-3">Spreadsheet</th>
               <th className="px-4 py-3">Date</th>
+              <th className="px-4 py-3">Result</th>
             </tr>
           </thead>
 
@@ -239,6 +105,14 @@ export default function QuestionsDetail() {
                 <td className="px-4 py-3 text-sm text-gray-500">
                   {new Date(q.createdAt).toLocaleDateString()}
                 </td>
+                <td className="px-4 py-3">
+                  <Link
+                    href={`/result?spreadsheetId=${q.spreadSheetUrl}`}
+                    className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700"
+                  >
+                    View
+                  </Link>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -259,11 +133,10 @@ export default function QuestionsDetail() {
                 Question
               </Link>
               <Link
-                href={q.spreadSheetUrl}
-                target="_blank"
+                 href={`/result?spreadsheetId=${q.spreadSheetUrl}`}
                 className="text-green-600"
               >
-                Sheet
+                View
               </Link>
             </div>
           </div>

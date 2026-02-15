@@ -12,8 +12,7 @@ export default function Navbar() {
   const links = [
     { name: 'Question', href: '/question/detail' },
     { name: 'Users', href: '/user' },
-    { name: 'Get Results', href: '/admin/results' },
-    { name: 'Not Taken Test', href: '/admin/not-taken' },
+    { name: 'Guest', href: '/debteduser' },
   ]
 
   const handleLogout = () => {
