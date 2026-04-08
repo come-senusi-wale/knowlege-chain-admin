@@ -1,14 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { GetResultDetail } from '@/api/api'
 
-
 export default function TestResultsPage() {
-
   const searchParams = useSearchParams()
-  const spreadsheetId = searchParams.get('spreadsheetId') 
+  const spreadsheetId = searchParams.get('spreadsheetId')
 
   const [headers, setHeaders] = useState<string[]>([])
   const [rows, setRows] = useState<string[][]>([])
@@ -22,13 +20,10 @@ export default function TestResultsPage() {
   const fetchResults = async () => {
     try {
       setLoading(true)
-
-      const res = await GetResultDetail({
-        page: String(page),
-        limit: String(limit),
-      }, {spreadsheetId: spreadsheetId!})
-
-      console.log("ress", res)
+      const res = await GetResultDetail(
+        { page: String(page), limit: String(limit) },
+        { spreadsheetId: spreadsheetId! }
+      )
 
       const tableData = res.data.data
 
@@ -53,86 +48,93 @@ export default function TestResultsPage() {
   }, [page])
 
   if (loading) {
-    return <p className="p-6 text-center">Loading results...</p>
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#001740]">
+        <p className="text-[#ffdb60] text-lg">Loading results...</p>
+      </div>
+    )
   }
 
   if (!headers.length) {
-    return <p className="p-6 text-center">No results found</p>
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#001740]">
+        <p className="text-[#ffdb60] text-lg">No results found</p>
+      </div>
+    )
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6 text-gray-800">
-        Test Results
-      </h1>
+    <div className="min-h-screen p-6 bg-[#001740]">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-3xl font-bold mb-6 text-[#ffdb60] border-b pb-3 border-[#fbc816]">
+          Test Results
+        </h1>
 
-      {/* TABLE */}
-      <div className="overflow-x-auto bg-white rounded-xl shadow">
-        <table className="min-w-full border-collapse">
-          <thead className="bg-indigo-600 text-white">
-            <tr>
-              {headers.map((header, index) => (
-                <th
-                  key={index}
-                  className="px-4 py-3 text-left text-sm font-semibold whitespace-nowrap"
-                >
-                  {header}
-                </th>
-              ))}
-            </tr>
-          </thead>
-
-          <tbody>
-            {rows.map((row, rowIndex) => (
-              <tr
-                key={rowIndex}
-                className="border-t hover:bg-gray-50"
-              >
-                {row.map((cell, cellIndex) => (
-                  <td
-                    key={cellIndex}
-                    className="px-4 py-3 text-sm text-gray-700 whitespace-nowrap"
+        {/* TABLE */}
+        <div className="overflow-x-auto bg-white rounded-2xl shadow-xl">
+          <table className="min-w-full border-collapse">
+            <thead className="bg-[#2417d3] text-white">
+              <tr>
+                {headers.map((header, index) => (
+                  <th
+                    key={index}
+                    className="px-4 py-3 text-left text-sm font-semibold whitespace-nowrap"
                   >
-                    {cell || '—'}
-                  </td>
+                    {header}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
 
-      {/* PAGINATION */}
-      <div className="flex flex-wrap justify-center gap-2 mt-8">
-        <button
-          disabled={page === 1}
-          onClick={() => setPage(p => p - 1)}
-          className="px-4 py-2 border rounded disabled:opacity-50"
-        >
-          Previous
-        </button>
+            <tbody>
+              {rows.map((row, rowIndex) => (
+                <tr key={rowIndex} className="border-t hover:bg-[#ffdb60]/10">
+                  {row.map((cell, cellIndex) => (
+                    <td
+                      key={cellIndex}
+                      className="px-4 py-3 text-sm text-[#001740] whitespace-nowrap"
+                    >
+                      {cell || '—'}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-        {Array.from({ length: totalPages }).map((_, i) => (
+        {/* PAGINATION */}
+        <div className="flex flex-wrap justify-center gap-3 mt-8">
           <button
-            key={i}
-            onClick={() => setPage(i + 1)}
-            className={`px-4 py-2 rounded ${
-              page === i + 1
-                ? 'bg-indigo-600 text-white'
-                : 'border'
-            }`}
+            disabled={page === 1}
+            onClick={() => setPage((p) => p - 1)}
+            className="px-4 py-2 rounded-xl bg-white disabled:opacity-40"
           >
-            {i + 1}
+            Previous
           </button>
-        ))}
 
-        <button
-          disabled={page === totalPages}
-          onClick={() => setPage(p => p + 1)}
-          className="px-4 py-2 border rounded disabled:opacity-50"
-        >
-          Next
-        </button>
+          {Array.from({ length: totalPages }).map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setPage(i + 1)}
+              className={`px-4 py-2 rounded-xl font-semibold transition ${
+                page === i + 1
+                  ? 'bg-[#fbc816] text-[#001740]'
+                  : 'bg-white'
+              }`}
+            >
+              {i + 1}
+            </button>
+          ))}
+
+          <button
+            disabled={page === totalPages}
+            onClick={() => setPage((p) => p + 1)}
+            className="px-4 py-2 rounded-xl bg-white disabled:opacity-40"
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
   )

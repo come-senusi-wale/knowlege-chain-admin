@@ -37,3 +37,7 @@ export interface ISpreadSheetId {
 export interface IUserId {
     userId: string;
 }
+
+export interface IUpdatePrice {
+    amount: number;
+}

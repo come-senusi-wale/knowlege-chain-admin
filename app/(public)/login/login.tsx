@@ -17,7 +17,6 @@ export default function AdminLogin() {
     setError('')
 
     try {
-     
       if (password == '' || email == "") {
         alert("Fill all the field")
         return
@@ -41,15 +40,16 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#001740] p-4">
       <form
         onSubmit={handleSubmit}
-        // onSubmit={(e: any) => { e.preventDefault()}}
-        className="w-full max-w-md bg-white rounded-2xl shadow-xl p-6 space-y-5"
+        className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 space-y-6"
       >
-        <h1 className="text-2xl font-bold text-center text-gray-800">
+        <h1 className="text-3xl font-bold text-center text-[#001740]">
           Admin Login
         </h1>
+
+        <div className="w-16 h-1 bg-[#fbc816] mx-auto rounded-full"></div>
 
         {error && (
           <p className="bg-red-100 text-red-600 p-2 rounded text-sm">
@@ -58,7 +58,7 @@ export default function AdminLogin() {
         )}
 
         <div>
-          <label className="text-sm font-semibold text-gray-600">
+          <label className="text-sm font-semibold text-[#001740]">
             Email
           </label>
           <input
@@ -66,13 +66,15 @@ export default function AdminLogin() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500"
+            className="w-full mt-2 px-4 py-3 border border-gray-300 rounded-xl 
+            focus:outline-none focus:ring-2 focus:ring-[#2417d3] 
+            focus:border-[#2417d3] transition"
             placeholder="admin@example.com"
           />
         </div>
 
         <div>
-          <label className="text-sm font-semibold text-gray-600">
+          <label className="text-sm font-semibold text-[#001740]">
             Password
           </label>
           <input
@@ -80,17 +82,28 @@ export default function AdminLogin() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500"
+            className="w-full mt-2 px-4 py-3 border border-gray-300 rounded-xl 
+            focus:outline-none focus:ring-2 focus:ring-[#2417d3] 
+            focus:border-[#2417d3] transition"
             placeholder="********"
           />
         </div>
 
         <button
           disabled={loading}
-          className="w-full bg-indigo-600 text-white py-2 rounded-xl font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
+          className="w-full bg-[#2417d3] text-white py-3 rounded-xl font-semibold 
+          hover:bg-[#1d13b8] transition-all duration-300 
+          disabled:opacity-50 
+          hover:shadow-lg hover:shadow-[#2417d3]/30"
         >
           {loading ? 'Logging in...' : 'Login'}
         </button>
+
+        <div className="text-center text-sm text-gray-400 pt-2">
+          <span className="text-[#ffdb60] font-medium">
+            Secure Admin Access
+          </span>
+        </div>
       </form>
     </div>
   )

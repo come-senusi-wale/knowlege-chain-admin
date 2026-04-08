@@ -1,5 +1,5 @@
 import { axiosInstance } from "./axios";
-import { IAddQuestion, IPagination, ILogin, ISearch, IMessageSingleUser, IMessageAllUser, ISpreadSheetId, IUserId } from "./interface";
+import { IAddQuestion, IPagination, ILogin, ISearch, IMessageSingleUser, IMessageAllUser, ISpreadSheetId, IUserId, IUpdatePrice } from "./interface";
 
 export const Login = (body: ILogin) => {
     return axiosInstance().post("/admin/login", body);
@@ -35,4 +35,8 @@ export const GetResultDetail = (query: IPagination, spreadsheet: ISpreadSheetId)
 
 export const GetSingleUserDetail = (query: IUserId) => {
     return axiosInstance().get(`/admin/user?userId=${query.userId}`);
+}
+
+export const UpdatePrice = (body: IUpdatePrice) => {
+    return axiosInstance().post("/admin/change-amount", body);
 }

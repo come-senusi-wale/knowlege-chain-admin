@@ -2,14 +2,13 @@
 
 import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-// import { sendMessageToUser } from '@/api/api' // your API function
 import Link from 'next/link'
 import { MessageSingleUser } from '@/api/api'
 
 export default function SendMessagePage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const userId = searchParams.get('userId') // or use dynamic route [userId]
+  const userId = searchParams.get('userId')
 
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
@@ -46,62 +45,81 @@ export default function SendMessagePage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <h1 className="text-2xl font-bold mb-6 text-gray-800">
-        Send Message to User
-      </h1>
+    <div className="min-h-screen bg-[#001740] p-6">
+      <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
 
-      <Link
-        href={`/debteduser`}
-        className="inline-block mb-6 text-indigo-600 hover:underline"
-      >
-        ← Back to User Detail
-      </Link>
+        <h1 className="text-3xl font-bold mb-6 text-[#001740] border-b pb-3 border-[#fbc816]">
+          Send Message to User
+        </h1>
 
-      {error && (
-        <p className="mb-4 text-red-600 font-semibold">{error}</p>
-      )}
-      {success && (
-        <p className="mb-4 text-green-600 font-semibold">{success}</p>
-      )}
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Subject */}
-        <div>
-          <label className="block mb-1 font-semibold text-gray-700">
-            Subject
-          </label>
-          <input
-            type="text"
-            value={subject}
-            onChange={(e) => setSubject(e.target.value)}
-            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500"
-            placeholder="Enter subject"
-          />
-        </div>
-
-        {/* Message */}
-        <div>
-          <label className="block mb-1 font-semibold text-gray-700">
-            Message
-          </label>
-          <textarea
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500"
-            rows={6}
-            placeholder="Enter message to user"
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 disabled:opacity-50"
+        <Link
+          href={`/debteduser`}
+          className="inline-block mb-6 text-[#2417d3] font-medium hover:text-[#1c12b5] transition"
         >
-          {loading ? 'Sending...' : 'Send Message'}
-        </button>
-      </form>
+          ← Back to User Detail
+        </Link>
+
+        {error && (
+          <p className="mb-4 px-4 py-2 rounded-xl bg-red-100 text-red-600 font-semibold">
+            {error}
+          </p>
+        )}
+
+        {success && (
+          <p className="mb-4 px-4 py-2 rounded-xl bg-[#fbc816]/20 text-[#001740] font-semibold">
+            {success}
+          </p>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+
+          {/* Subject */}
+          <div>
+            <label className="block mb-2 font-semibold text-[#001740]">
+              Subject
+            </label>
+            <input
+              type="text"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              className="w-full px-4 py-3 rounded-xl 
+              border border-gray-300 
+              bg-white text-[#001740] 
+              focus:outline-none focus:ring-2 focus:ring-[#2417d3]"
+              placeholder="Enter subject"
+            />
+          </div>
+
+          {/* Message */}
+          <div>
+            <label className="block mb-2 font-semibold text-[#001740]">
+              Message
+            </label>
+            <textarea
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              rows={6}
+              className="w-full px-4 py-3 rounded-xl 
+              border border-gray-300 
+              bg-white text-[#001740]
+              focus:outline-none focus:ring-2 focus:ring-[#2417d3]"
+              placeholder="Enter message to user"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-[#2417d3] text-white px-6 py-3 rounded-2xl font-semibold 
+            hover:bg-[#1c12b5] transition-all duration-300 
+            hover:shadow-lg hover:shadow-[#2417d3]/40
+            disabled:opacity-50"
+          >
+            {loading ? 'Sending...' : 'Send Message'}
+          </button>
+        </form>
+
+      </div>
     </div>
   )
 }
